@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>꼭짓점 움직여 보기</title>
+<meta name="claude:search" content="이차함수 y = -1/4x² + bx의 b 값을 바꾸며 포물선과 꼭짓점을 직접 움직여 보는 수학 학습 페이지. 꼭짓점이 직선 y = x + 3 위에 올라가는 순간과 제2사분면을 지나는지를 그래프로 확인한다. 이차함수 그래프 조작, 꼭짓점 시뮬레이션, 중3 수학.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10203a);--ink:light-dark(#14213d,#f2f5fb);--sub:light-dark(#53607a,#b3c0d8);--grid:light-dark(#dfe6f3,#223656);--curve:light-dark(#1d4ed8,#8db4ff);--line:light-dark(#0b7a5c,#5fd6ae);--hot:light-dark(#d81e4a,#ff7d98);--field:light-dark(#ffe45c,#2b4470)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding:20px max(16px,4vw)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0 0 6px}h2{font-size:22px;line-height:1.3;margin:0 0 12px}p{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:grid;gap:4px 32px}.top p{color:var(--sub)}
+#g{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#h{cursor:grab;touch-action:none}
+.work{display:grid;gap:16px;margin-top:12px}
+label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+output{font-size:28px;font-weight:700;color:var(--curve)}
+input{width:100%;height:44px;margin:0;accent-color:var(--curve)}
+.eq{font-size:19px;font-weight:600}
+.btn{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:none;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--curve);outline-offset:2px}
+ul{list-style:none;margin:14px 0 0;padding:0}li{display:grid;grid-template-columns:4em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--grid)}
+li b{color:var(--hot)}li.ok b{color:var(--line)}
+#say{margin-top:4px;padding:12px 14px;border-radius:8px;background:var(--field);font-weight:600;min-height:76px}
+@media(min-width:800px){.work{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;align-items:center}}
+</style>
+<main class="in">
+<div class="top"><h1>꼭짓점을 직선 위로 옮겨 보세요</h1><p>빨간 점을 좌우로 끌거나 아래 막대를 움직이면 b가 바뀌어요.</p></div>
+<div class="work">
+<svg id="g" role="img" aria-label="포물선과 직선 y = x + 3의 그래프"><g id="s"></g><g id="h"><circle r="26" fill="transparent"/><circle r="9" fill="var(--hot)" stroke="var(--bg)" stroke-width="3"/></g></svg>
+<div>
+<label for="b"><span>b의 값</span><output id="o" for="b"></output></label>
+<input id="b" type="range" min="-3" max="3.5" step="0.5" value="1">
+<p id="say" aria-live="polite"></p>
+<ul id="c"></ul>
+<div class="btn"><button data-b="-1">b = -1 보기</button><button data-b="3">b = 3 보기</button><button data-b="1">처음으로</button></div>
+</div></div></main>
+
+<style>
+.why{background:var(--field)}.why .in{padding-block:36px;display:grid;gap:32px}
+.st{display:grid;gap:8px;font-size:18px;font-weight:600}.st span{display:block;font-size:15px;font-weight:400}
+@media(min-width:800px){.why .in{grid-template-columns:1fr 1fr}}
+</style>
+<section class="why"><div class="in">
+<div><h2>꼭짓점은 왜 (2b, b²)일까요?</h2><div class="st">
+<div>y = -¼x² + bx<span>a = -¼, c = 0을 넣은 식이에요.</span></div>
+<div>= -¼(x² - 4bx)<span>-¼로 묶어요. -¼ × (-4b) = b라서 괄호 안은 -4b예요.</span></div>
+<div>= -¼(x² - 4bx + 4b² - 4b²)<span>완전제곱식을 만들려고 4b²을 더하고 다시 빼요.</span></div>
+<div>= -¼(x - 2b)² + b²<span>-¼ × (-4b²) = b²이 밖으로 나와요. 꼭짓점은 (2b, b²)이에요.</span></div>
+</div></div>
+<div><h2>직선 위에 있으면 식에 넣을 수 있어요</h2><div class="st">
+<div>b² = 2b + 3<span>y = x + 3에 x = 2b, y = b²을 넣어요.</span></div>
+<div>(b + 1)(b - 3) = 0<span>b = -1 또는 b = 3이에요. 위 그래프에서 두 경우 모두 꼭짓점이 직선에 닿아요.</span></div>
+<div>b = 3<span>b = -1이면 제2사분면을 지나서 안 돼요.</span></div>
+<div>a + b - c = -¼ + 3 - 0 = 11/4</div>
+</div></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),X0=-9,X1=13,Y0=-5,Y1=14;
+let b=1,k=16;
+const n=v=>String(+v.toFixed(2)),px=x=>(x-X0)*k,py=y=>(Y1-y)*k,f=x=>-(x**2)/4+b*x;
+const path=(p,q)=>{let d='';for(let i=0;i<=120;i++){const x=p+(q-p)*i/120;d+=(i?'L':'M')+px(x).toFixed(1)+' '+py(f(x)).toFixed(1)}return d};
+const ln=(a,c,d,e,s)=>`<line x1="${px(a)}" y1="${py(c)}" x2="${px(d)}" y2="${py(e)}" ${s}/>`;
+const tx=(x,y,t,s='',dx=0,dy=0)=>`<text x="${px(x)+dx}" y="${py(y)+dy}" font-size="14" ${s}>${t}</text>`;
+function draw(){
+ const w=$('g').clientWidth||340;k=w/(X1-X0);const H=k*(Y1-Y0);
+ $('g').setAttribute('height',H);$('g').setAttribute('viewBox',`0 0 ${w} ${H}`);
+ const vx=2*b,vy=b*b,ly=vx+3,on=Math.abs(vy-ly)<1e-9,q2=b<0;
+ let s=`<rect x="0" y="0" width="${px(0)}" height="${py(0)}" fill="${q2?'var(--hot)':'var(--sub)'}" opacity="${q2?.13:.07}"/>`;
+ for(let x=X0;x<=X1;x++)s+=ln(x,Y0,x,Y1,'stroke="var(--grid)"');
+ for(let y=Y0;y<=Y1;y++)s+=ln(X0,y,X1,y,'stroke="var(--grid)"');
+ s+=ln(X0,0,X1,0,'stroke="var(--ink)" stroke-width="1.5"')+ln(0,Y0,0,Y1,'stroke="var(--ink)" stroke-width="1.5"');
+ s+=tx(X1,0,'x','fill="var(--ink)" text-anchor="end"',-4,-6)+tx(0,Y1,'y','fill="var(--ink)"',6,14);
+ s+=tx(X0,Y1,'제2사분면','fill="var(--sub)"',8,20);
+ s+=ln(X0,X0+3,Y1-3,Y1,'stroke="var(--line)" stroke-width="3"')+tx(X1,11.4,'y = x + 3','fill="var(--line)" font-weight="700" text-anchor="end"',-2,6);
+ s+=`<path d="${path(X0,X1)}" fill="none" stroke="var(--curve)" stroke-width="3.5"/>`;
+ if(q2)s+=`<path d="${path(4*b,0)}" fill="none" stroke="var(--hot)" stroke-width="5"/>`;
+ if(!on)s+=ln(vx,vy,vx,ly,'stroke="var(--hot)" stroke-width="2" stroke-dasharray="5 4"')+`<circle cx="${px(vx)}" cy="${py(ly)}" r="4.5" fill="var(--line)"/>`;
+ s+=`<circle cx="${px(0)}" cy="${py(0)}" r="5" fill="var(--ink)"/>`+tx(0,0,'원점','fill="var(--ink)"',8,18);
+ const left=b<0;
+ s+=tx(vx,vy,`(${n(vx)}, ${n(vy)})`,`fill="var(--hot)" font-weight="700" text-anchor="${left?'end':'start'}" stroke="var(--bg)" stroke-width="4" paint-order="stroke"`,left?-14:14,vy>ly||on?-10:20);
+ $('s').innerHTML=s;$('h').setAttribute('transform',`translate(${px(vx)} ${py(vy)})`);
+ $('b').value=b;$('o').textContent=n(b);
+ const d=Math.abs(vy-ly);
+ $('say').textContent=on?(q2?'직선 위에 올라갔어요! 그런데 빨간 부분이 제2사분면을 지나서 답이 아니에요.':'직선 위에 올라갔고 제2사분면도 안 지나요. b = 3이 답이에요!'):`x = ${n(vx)}일 때 꼭짓점의 높이는 ${n(vy)}, 직선의 높이는 ${n(ly)}이에요. ${n(d)}만큼 ${vy<ly?'아래에':'위에'} 있어요.`;
+ $('c').innerHTML=[[1,'원점을 지난다 (c = 0)'],[on,'꼭짓점이 y = x + 3 위에 있다'],[!q2,'제2사분면을 지나지 않는다'],[1,'y = -¼x²과 모양이 같다 (a = -¼)']].map(([o,t])=>`<li class="${o?'ok':''}"><b>${o?'맞아요':'아직'}</b><span>${t}</span></li>`).join('');
+}
+const set=v=>{b=Math.max(-3,Math.min(3.5,Math.round(v*2)/2));draw()};
+$('b').addEventListener('input',e=>set(+e.target.value));
+document.querySelectorAll('button').forEach(e=>e.addEventListener('click',()=>set(+e.dataset.b)));
+let drag=false;const g=$('g');
+$('h').addEventListener('pointerdown',e=>{drag=true;g.setPointerCapture(e.pointerId);e.preventDefault()});
+g.addEventListener('pointermove',e=>{if(drag)set(((e.clientX-g.getBoundingClientRect().left)/k+X0)/2)});
+for(const t of['pointerup','pointercancel'])g.addEventListener(t,()=>drag=false);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({b}));
+const start=d=>{if(typeof d?.b==='number')b=d.b;draw()};
+draw();if(hot?.ready)hot.ready(start);else start(hot?.data);
+const ro=new ResizeObserver(draw);ro.observe(g.parentElement);
+}
+</script></body></html>
