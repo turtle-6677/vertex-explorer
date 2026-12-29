@@ -63,12 +63,14 @@ li b{color:var(--hot)}li.ok b{color:var(--line)}
 
 <script>
 {
-const $=i=>document.getElementById(i),X0=-9,X1=13,Y0=-5,Y1=14;
+const $=i=>document.getElementById(i),X0=-9,X1=13,Y0=-5,Y1=16;
 let b=1,k=16;
 const n=v=>String(+v.toFixed(2)),px=x=>(x-X0)*k,py=y=>(Y1-y)*k,f=x=>-(x**2)/4+b*x;
 const path=(p,q)=>{let d='';for(let i=0;i<=120;i++){const x=p+(q-p)*i/120;d+=(i?'L':'M')+px(x).toFixed(1)+' '+py(f(x)).toFixed(1)}return d};
 const ln=(a,c,d,e,s)=>`<line x1="${px(a)}" y1="${py(c)}" x2="${px(d)}" y2="${py(e)}" ${s}/>`;
 const tx=(x,y,t,s='',dx=0,dy=0)=>`<text x="${px(x)+dx}" y="${py(y)+dy}" font-size="14" ${s}>${t}</text>`;
+const eq=()=>'y = -¼x²'+(b?(b<0?' - ':' + ')+(Math.abs(b)===1?'':n(Math.abs(b)))+'x':'');
+const std=()=>b?`y = -¼(x ${b<0?'+':'-'} ${n(Math.abs(2*b))})² + ${n(b*b)}`:'y = -¼x²';
 function draw(){
  const w=$('g').clientWidth||340;k=w/(X1-X0);const H=k*(Y1-Y0);
  $('g').setAttribute('height',H);$('g').setAttribute('viewBox',`0 0 ${w} ${H}`);
@@ -84,8 +86,10 @@ function draw(){
  if(q2)s+=`<path d="${path(4*b,0)}" fill="none" stroke="var(--hot)" stroke-width="5"/>`;
  if(!on)s+=ln(vx,vy,vx,ly,'stroke="var(--hot)" stroke-width="2" stroke-dasharray="5 4"')+`<circle cx="${px(vx)}" cy="${py(ly)}" r="4.5" fill="var(--line)"/>`;
  s+=`<circle cx="${px(0)}" cy="${py(0)}" r="5" fill="var(--ink)"/>`+tx(0,0,'원점','fill="var(--ink)"',8,18);
- const left=b<0;
+ const left=b<0&&px(vx)>70;
  s+=tx(vx,vy,`(${n(vx)}, ${n(vy)})`,`fill="var(--hot)" font-weight="700" text-anchor="${left?'end':'start'}" stroke="var(--bg)" stroke-width="4" paint-order="stroke"`,left?-14:14,vy>ly||on?-10:20);
+ const sm=w<480,et=(id,y,t)=>`<text id="${id}" x="8" y="${y}" font-size="${sm?16:22}" font-weight="700" fill="var(--curve)" stroke="var(--bg)" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+ s+=et('eq',sm?42:52,eq())+et('std',sm?64:82,std());
  $('s').innerHTML=s;$('h').setAttribute('transform',`translate(${px(vx)} ${py(vy)})`);
  $('b').value=b;$('o').textContent=n(b);
  const d=Math.abs(vy-ly);
